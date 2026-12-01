@@ -4,6 +4,7 @@ from launch.actions import DeclareLaunchArgument
 from launch.substitutions import PathJoinSubstitution, Command, LaunchConfiguration
 from launch_ros.substitutions import FindPackageShare
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     ld = LaunchDescription()
@@ -18,7 +19,8 @@ def generate_launch_description():
         output='screen',
         parameters=[{
             'use_sim_time': LaunchConfiguration('use_sim_time'),
-            'robot_description': Command([
+            # 문자열로 감싼다. 그대로 넘기면 launch_ros 가 URDF 를 YAML 로 읽으려 해 주석의 ': ' 에서 막혀 EDU 가 뜨지 않았다
+            'robot_description': ParameterValue(Command([
                 'xacro ',
                 PathJoinSubstitution([
                     FindPackageShare('tetra_description'),
@@ -29,7 +31,7 @@ def generate_launch_description():
                 LaunchConfiguration('robot_model'),
                 # M 후면 초음파 프레임. tetra.xacro 는 M 일 때만 들어오므로 다른 모델에는 영향이 없다
                 ' m_rear_sonar:=true',
-            ]),
+            ]), value_type=str),
         }]
     )
 
