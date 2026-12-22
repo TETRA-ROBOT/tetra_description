@@ -73,7 +73,7 @@
   </joint>  
 
 
-  <joint name="Front_bumper" type="fixed">
+  <joint name="Front_bumper_joint" type="fixed">
     <origin xyz="${bumper_offset_x} ${bumper_offset_y} ${bumper_offset_z}" rpy="0 0 0" />
     <parent link="base_link"/>
     <child link="Front_bumper" />
@@ -81,7 +81,7 @@
   <link name="Front_bumper">
   </link>
 
-  <joint name="Rear_bumper" type="fixed">
+  <joint name="Rear_bumper_joint" type="fixed">
     <origin xyz="${-bumper_offset_x} ${bumper_offset_y} ${bumper_offset_z}" rpy="0 0 ${PI}" />
     <parent link="base_link"/>
     <child link="Rear_bumper" />

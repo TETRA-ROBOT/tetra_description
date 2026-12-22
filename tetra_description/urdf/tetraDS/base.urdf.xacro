@@ -166,7 +166,7 @@
     </visual>
   </link>
 
-  <joint name="tim571_f_lidar" type="fixed">
+  <joint name="tim571_f_lidar_joint" type="fixed">
     <axis xyz="0 1 0" />
     <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
     <parent link="base_link"/>
@@ -183,7 +183,7 @@
     </visual>
   </link>
  
- <joint name="tim571_b_lidar" type="fixed">
+ <joint name="tim571_b_lidar_joint" type="fixed">
     <axis xyz="0 1 0" />
     <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
     <parent link="base_link"/>

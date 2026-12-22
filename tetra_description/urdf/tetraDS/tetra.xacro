@@ -89,7 +89,7 @@
       </visual>
   </link>
 
-  <joint name="usb_cam" type="fixed">
+  <joint name="usb_cam_joint" type="fixed">
     <origin xyz="0.3425 0.0 0.156" rpy="${PI*0.5} ${PI} ${PI*0.5}"/>
     <parent link="base_link"/>
     <child link="usb_cam" />
@@ -105,7 +105,7 @@
       </visual>
   </link>
 
-  <joint name="Front_bumper" type="fixed">
+  <joint name="Front_bumper_joint" type="fixed">
     <origin xyz="0.434 0.0 -0.05" rpy="0 0 0" />
     <parent link="base_link"/>
     <child link="Front_bumper" />
@@ -121,7 +121,7 @@
       </visual>
   </link>
 
-  <joint name="Rear_bumper" type="fixed">
+  <joint name="Rear_bumper_joint" type="fixed">
     <origin xyz="-0.434 0.0 -0.05" rpy="0 0 3.14" />
     <parent link="base_link"/>
     <child link="Rear_bumper" />
@@ -160,7 +160,7 @@
     </collision>
   </link>
 
-  <joint name="base_Upperlink" type="fixed">
+  <joint name="base_Upperlink_joint" type="fixed">
     <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
     <parent link="base_link"/>
     <child link="base_Upperlink" />
