@@ -14,6 +14,8 @@
         <inertia ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0" iyy="${m*(3*r*r+h*h)/12}" iyz="0" izz="${m*r*r/2}" />
   </xacro:macro>
      
+  <!-- 구동륜 충돌 반지름은 base_joint 높이와 같게 둔다. 다르면 캐스터 바닥(0.06291 + 0.0375)과 높이가 어긋나
+       URDF 를 그대로 읽는 시뮬레이터(MuJoCo 등)에서 몸체가 기운다 (0.1033·0.035 일 때 앞이 약 1도 들림) -->
   <!-- define a wheel -->
   <joint name="base_l_wheel_joint" type="continuous">
     <axis xyz="0 1 0" />
@@ -32,13 +34,13 @@
     <collision>
       <origin xyz="0 0 0" rpy="${PI/2} 0 0"/>
       <geometry>
-        <cylinder length="0.047" radius="0.1033"/>
+        <cylinder length="0.047" radius="${-wheel_offset_z}"/>
       </geometry>
     </collision>
     <inertial>
       <mass value="2.0"/>
       <origin xyz="0 0 0" rpy="${PI/2} 0 0"/>
-      <xacro:cylinder_inertia m="2.0" r="0.1033" h="0.047"/>
+      <xacro:cylinder_inertia m="2.0" r="${-wheel_offset_z}" h="0.047"/>
     </inertial>
   </link>
  
@@ -59,13 +61,13 @@
     <collision>
       <origin xyz="0 0 0" rpy="${PI/2} 0 0"/>
       <geometry>
-        <cylinder length="0.047" radius="0.1033"/>
+        <cylinder length="0.047" radius="${-wheel_offset_z}"/>
       </geometry>
     </collision>
     <inertial>
       <mass value="2.0"/>
       <origin xyz="0 0 0" rpy="${PI/2} 0 0"/>
-      <xacro:cylinder_inertia m="2.0" r="0.1033" h="0.047"/>
+      <xacro:cylinder_inertia m="2.0" r="${-wheel_offset_z}" h="0.047"/>
     </inertial>
   </link>
 
@@ -147,7 +149,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="${PI/2} 0 0"/>
       <geometry>
-        <sphere radius="0.035"/>
+        <sphere radius="0.0375"/>
       </geometry>
     </collision>
     <inertial>
